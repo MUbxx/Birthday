@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Naseefa Nowrin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-gold: #ffd700;
+            --soft-pink: #ff758c;
+            --deep-rose: #ff4b2b;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #2d3436 0%, #000000 100%);
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Floating Bokeh Background */
+        .bokeh {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            z-index: 0;
+        }
+
+        /* Grand Card Design */
+        .card {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 40px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 50px rgba(255, 117, 140, 0.2);
+            max-width: 500px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 60px;
+            background: linear-gradient(to right, #fff, var(--primary-gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            filter: drop-shadow(0 0 10px rgba(255,215,0,0.5));
+        }
+
+        h2 {
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 18px;
+            margin-top: 10px;
+            color: var(--soft-pink);
+        }
+
+        .name {
+            font-size: 50px;
+            font-weight: 600;
+            margin: 25px 0;
+            color: #fff;
+            text-shadow: 0 0 20px var(--primary-gold);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--primary-gold); }
+            to { text-shadow: 0 0 30px var(--primary-gold), 0 0 40px var(--deep-rose); }
+        }
+
+        .message {
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .btn-celebrate {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--soft-pink), var(--deep-rose));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+        }
+
+        /* Animated Sparkles */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body onclick="launchEffects()">
+
+    <div class="bokeh"></div>
+
+    <div class="card">
+        <h2>To Our Dearest</h2>
+        <h1>Happy Birthday</h1>
+        <h2>Anni</h2>
+        <div class="name">Naseefa Nowrin</div>
+        <p class="message">"Wishing you a year as beautiful and radiant as your soul. May your day be filled with endless love and laughter!"</p>
+        <button class="btn-celebrate">Click to Celebrate! ✨</button>
+    </div>
+
+    <iframe id="song" width="0" height="0" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allow="autoplay"></iframe>
+
+    <script>
+        // Create random sparkles
+        for (let i = 0; i < 50; i++) {
+            let sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.style.width = Math.random() * 5 + "px";
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.left = Math.random() * 100 + "vw";
+            sparkle.style.top = Math.random() * 100 + "vh";
+            sparkle.style.animationDelay = Math.random() * 5 + "s";
+            document.body.appendChild(sparkle);
+        }
+
+        function launchEffects() {
+            // Confetti Cannon
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ffd700', '#ff758c', '#ffffff']
+              });
+              confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ffd700', '#ff758c', '#ffffff']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        }
+        
+        // Auto-launch on load
+        window.onload = () => {
+            setTimeout(launchEffects, 500);
+        };
+    </script>
+</body>
+</html>
